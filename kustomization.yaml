@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dec
+resources:
+  - namespace.yaml
+  - app/app-config.yaml
+  - app/app-deploy.yaml
+  - app/app-hpa.yaml
+  - app/app-ingress.yaml
+  - app/app-netpol.yaml
+  - app/app-pvc.yaml
+  - app/app-secret.yaml
+  - app/app-service.yaml
+  - rbac/rolebinding.yaml
+  - rbac/roles.yaml
+  - rbac/serviceaccounts.yaml
+  - practice/init.yaml
+  - practice/sidecar.yaml
+  - practice/statefulset.yaml

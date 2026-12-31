@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: side-app
+spec:
+  selector:
+    matchLabels:
+      app: side-app
+  template:
+    metadata:
+      labels:
+        app: side-app
+    spec:
+      containers:
+      - name: myapp
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: mymount
+          mountPath: /usr/share/nginx/html
+      - name: sidecar
+        image: busybox:1.36
+        command:
+        - sh
+        - -c
+        - while true; do date > /data/index.html; sleep 5; done
+        volumeMounts:
+        - name: mymount
+          mountPath: /data
+      volumes:
+      - name: mymount
+        emptyDir: {}
